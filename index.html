@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escritor - Jose Uriel Villanueva Donjuan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader implementado para aquellos que no poseen buen internet. Deberia mostrarse en toda la pantalla-->
+    <div class="loader" id="loader">
+        <i class="fa-solid fa-spinner spinner"></i>
+        <p>Cargando historias...</p>
+    </div>
+
+    <!-- Como las barritas marinela, pero en vez de marinela es de navegación. Se queda fija en el tope mientras scrolleas y tiene cierto grado de transparencia -->
+    <header class="barritas">
+        <div class="banner">
+            <img src="assets/images/logo.png" alt="unapluma" class="logo">
+            <span class="nombrelogo">Uriel Villanueva</span>
+        </div>
+
+        <nav class="menu">
+            <a href="#sobre-mi" class="activo">Sobre Mi</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#portafolio">Portafolio</a>
+            <button class="btntema" id="btnTema" type="button"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <!-- Contenedor principal para las secciones del portafolio -->
+    <main class="principal">
+        <section class="sobremi" id="sobre-mi">
+            <div class="fotoautor">
+                <img src="assets/images/author.jpeg" alt="José Uriel Villanueva Donjuan">
+            </div>
+
+            <div class="infoautor">
+                <span class="subtitulo">Sobre Mí</span>
+                <h1>José Uriel Villanueva Donjuan</h1>
+                <p class="rol">Escritor por hobbie</p>
+                <p class="descripcion">
+                    Soy un joven escritor que divide su tiempo entre la lógica de la programación y la libertad de las letras. A través de mis historias busco explorar la complejidad de las emociones humanas, construyendo mundos ficticios que invitan al lector a sumergirse en ellos y mirar la realidad desde otra perspectiva.
+                </p>
+                <p class="firma">"Cada historia empieza con una página en blanco."</p>
+            </div>
+        </section>
+
+        <!-- Aqui sigue la seccion de la experiencia manejado en una lista de tarjetas para su visualización -->
+         <!-- Sé escribir pero no se describir mis propias experiencias y obras para hacerlas mas llamativas -->
+        <section class="experiencia" id="experiencia">
+            <div class="cabeceraseccion">
+                <span class="subtitulo">Trayectoria</span>
+                <h2>Experiencia Literaria</h2>
+            </div>
+
+            <div class="listaexp">
+                <article class="tarjetaexp">
+                    <span class="fechaexp">2024 · 2do Trimestre</span>
+                    <h3>Evento Pre-Nacional de Arte y Cultura TECNM — Cerro Azul</h3>
+                    <p>
+                        Mi debut formal en el ámbito literario. Fue el punto de partida donde transformé la escritura en una disciplina creativa, presentando mis primeras letras frente a un jurado y una audiencia real.
+                    </p>
+                </article>
+
+                <article class="tarjetaexp">
+                    <span class="fechaexp">2025 · 2do Trimestre</span>
+                    <h3>Evento Pre-Nacional de Arte y Cultura TECNM — Celaya</h3>
+                    <p>
+                        Un regreso con mayor madurez narrativa. Aposté por una obra más introspectiva y emocionalmente intensa, consolidando una voz propia centrada en el interior humano.
+                    </p>
+                </article>
+
+                <article class="tarjetaexp">
+                    <span class="fechaexp">2025 · 3er Trimestre</span>
+                    <h3>Evento Nacional de Arte y Cultura TECNM — Acapulco</h3>
+                    <p>
+                        Gracias al impacto y los resultados obtenidos con mi obra <strong>"Un instante en la eternidad"</strong>, obtuve mi primer pase a la etapa nacional, llevando mis historias a uno de los escenarios culturales más importantes del país.
+                    </p>
+                </article>
+
+                <article class="tarjetaexp">
+                    <span class="fechaexp">2025 · 4to Trimestre</span>
+                    <h3>Autor Invitado — Antología "Río de Letras"</h3>
+                    <p>
+                        Publicación oficial como autor invitado, contribuyendo con dos obras de mi autoría que ahora forman parte impresa y digital de esta colección literaria.
+                    </p>
+                </article>
+
+                <article class="tarjetaexp">
+                    <span class="fechaexp">2026</span>
+                    <h3>Evento Nacional de Arte y Cultura TECNM — Cuautitlán Izcalli</h3>
+                    <p>
+                        Reafirmando mi trayectoria y crecimiento constante, logré nuevamente clasificar al certamen nacional con la obra <strong>"Luz en el Camino"</strong>.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Este es la sección del portafolio, donde se listan mis obras como autor en tarjetitas. -->
+        <section class="portafolio" id="portafolio">
+            <div class="cabeceraseccion">
+                <span class="subtitulo">Mis Letras</span>
+                <h2>Portafolio de Obras</h2>
+            </div>
+
+            <div class="gridobras">
+                <article class="tarjetaobra">
+                    <img src="assets/images/eot.jpeg" alt="Portada de Un instante en la eternidad" class="portadaobra">
+                    <div class="cuerpoobra">
+                        <div class="etiquetasobra">
+                            <span class="tipoobra">Original</span>
+                        </div>
+                        <h3>Un instante en la eternidad</h3>
+                        <p>
+                            Relato introspectivo sobre la fugacidad del tiempo y los recuerdos que nos definen. Obra con la que obtuve el pase al Nacional TECNM Acapulco 2025.
+                        </p>
+                        <a href="assets/text/Un instante en la eternidad.pdf" target="_blank" class="btnleer">Leer obra (PDF)</a>
+                    </div>
+                </article>
+
+                <article class="tarjetaobra">
+                    <img src="assets/images/Luz.jpeg" alt="Portada de Luz en el camino" class="portadaobra">
+                    <div class="cuerpoobra">
+                        <div class="etiquetasobra">
+                            <span class="tipoobra">Original</span>
+                        </div>
+                        <h3>Luz en el camino</h3>
+                        <p>
+                            Una historia centrada en la resiliencia y la búsqueda de esperanza en medio de la incertidumbre. Clasificada al Nacional TECNM Cuautitlán Izcalli 2026.
+                        </p>
+                        <a href="assets/text/Luz en el camino.pdf" target="_blank" class="btnleer">Leer obra (PDF)</a>
+                    </div>
+                </article>
+
+                <article class="tarjetaobra">
+                    <img src="assets/images/ojos.jpeg" alt="Portada de En otros ojos" class="portadaobra">
+                    <div class="cuerpoobra">
+                        <div class="etiquetasobra">
+                            <span class="tipoobra">Original</span>
+                        </div>
+                        <h3>En otros ojos</h3>
+                        <p>
+                            Exploración emocional sobre la empatía, la percepción y cómo cambia una misma realidad según quién la viva.
+                        </p>
+                        <a href="assets/text/En otros ojos.pdf" target="_blank" class="btnleer">Leer obra (PDF)</a>
+                    </div>
+                </article>
+
+                <article class="tarjetaobra">
+                    <img src="assets/images/Kamijou.webp" alt="Portada de La ilusión de la primavera" class="portadaobra">
+                    <div class="cuerpoobra">
+                        <div class="etiquetasobra">
+                            <span class="tipoobra">Fanfic</span>
+                            <span class="estadowip">WIP</span>
+                        </div>
+                        <h3>La ilusión de la primavera</h3>
+                        <p>
+                            Cruce narrativo entre Kamijou Touma y chicas mágicas, explorando choques de ideales y esperanza en un nuevo escenario.
+                        </p>
+                        <a href="assets/text/La ilusión de la primavera (Kamijou Touma y Chicas magicas).pdf" target="_blank" class="btnleer">Leer borrador (PDF)</a>
+                    </div>
+                </article>
+
+                <article class="tarjetaobra">
+                    <img src="assets/images/Accelerator.jpeg" alt="Portada de My Familiar Accelerator" class="portadaobra">
+                    <div class="cuerpoobra">
+                        <div class="etiquetasobra">
+                            <span class="tipoobra">Fanfic</span>
+                            <span class="estadowip">WIP</span>
+                        </div>
+                        <h3>My Familiar Accelerator</h3>
+                        <p>
+                            Historia en desarrollo donde la fuerza, el conflicto interno y un vínculo inesperado ponen a prueba el carácter del protagonista.
+                        </p>
+                        <a href="assets/text/My Familiar Accelerator.pdf" target="_blank" class="btnleer">Leer borrador (PDF)</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Modelo 3D ligero para que se robe el show (cuando menos se ve grandote y en 3D) -->
+            <div class="lapizlibre">
+                <h3>Lapiz</h3>
+
+                <model-viewer
+                    src="assets/models/source/pencil.glb"
+                    alt="Lapiz"
+                    auto-rotate
+                    camera-controls
+                    shadow-intensity="1"
+                    class="visor3d">
+                </model-viewer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de pagina con informacion de contacto y redes sociales -->
+    <footer class="piedepagina" id="contacto">
+        <p class="textopie">¿Te gustaría colaborar o platicar sobre alguna historia?</p>
+        <div class="redes">
+            <a href="mailto:kujojotaro171@gmail.com" class="redlink">✉️ Correo</a>
+            <a href="https://www.wattpad.com/user/Sness21" target="_blank" class="redlink">📖 Wattpad</a>
+            <a href="https://x.com/HIDEO_KOJIMA_EN" target="_blank" class="redlink"><i class="fa-brands fa-x-twitter"></i> X</a>
+        </div>
+        <small class="copyright">© 2026 José Uriel Villanueva Donjuan</small>
+    </footer>
+
+
+    <a href="#contacto" class="btncontacto">💬 Contacto</a>
+
+    <!-- Aqui llamamamos a una libreria externa proporcionada por google para el visor 3D -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <!-- Este es el script que le añade dinamismo a la paginita. -->
+    <script src="script.js"></script>
+</body>
+</html>

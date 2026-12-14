@@ -1,0 +1,600 @@
+/* Variables globales para todo el CSS. Unicamente manejamos la paleta de colores y los tipos de texto */
+:root{
+    /* A esta paleta clara la llamaremos Monika */
+    --fondo-blanquito: #F8F8F8;
+    --sayori-detalles: #FFB7D5;
+    --natsuki-acentuada: #FF69B4;
+    --yuri-atras: #B794F4;
+    --gris-secundario: #A8A8B3;
+    --pizarron-princi: #2E2A3A;
+    --sepa-secundario: #6B5B73;
+    --vino-fati: #6A2E50;
+    --fondo-barra: rgba(248, 248, 248, 0.8);
+    --fondo-tarjeta: rgba(255, 255, 255, 0.65);
+
+    --titulares: 'Playfair Display', serif;
+    --texto: 'Quicksand', sans-serif;
+    --otro-texto: 'Shadows Into Light', cursive;
+}
+
+/* Paleta diseñada para el modo oscuro. A esta le pondremos Sayori*/
+body.oscuro{
+    --fondo-blanquito: #1E1B24;
+    --sayori-detalles: #F08DB8;
+    --natsuki-acentuada: #D46AA7;
+    --yuri-atras: #A66EDB;
+    --gris-secundario: #A19AA6;
+    --pizarron-princi: #E8E1E6;
+    --sepa-secundario: #A8A8B3;
+    --vino-fati: #5A2E4F;
+    --fondo-barra: rgba(30, 27, 36, 0.8);
+    --fondo-tarjeta: rgba(47, 42, 53, 0.7);
+}
+
+/* Desplazamiento suave al hacer clic en los enlaces del menu */
+html{
+    scroll-behavior: smooth;
+}
+
+/* Estructura principal usando un gird de una columna */
+body{
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    background-color: var(--fondo-blanquito);
+    color: var(--pizarron-princi);
+    font-family: var(--texto);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Barra superior fija con efecto de desenfoque y borde semitransparente */
+.barritas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    box-sizing: border-box;
+    padding: 12px 40px;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--fondo-barra);
+
+    /* Propiedades para que se vea moderna y bonita */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 105, 180, 0.25);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.banner{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo{
+    height: 40px;
+    width: auto;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.nombrelogo{
+    font-family: var(--titulares);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pizarron-princi);
+}
+
+/* Enlaces de navegación dentro de la propia pagina.*/
+.menu{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu a{
+    color: var(--pizarron-princi);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    padding-bottom: 4px;
+    transition: all ease-in-out 200ms;
+}
+
+.menu a:hover{
+    color: var(--natsuki-acentuada);
+}
+
+.menu a.activo{
+    color: var(--natsuki-acentuada);
+    border-bottom: 2px solid var(--natsuki-acentuada);
+}
+
+/* Este es el estilo del boton para alternar entre tema claro y oscuro*/
+.btntema{
+    background-color: var(--sayori-detalles);
+    color: var(--pizarron-princi);
+    border: 1px solid var(--natsuki-acentuada);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all ease-in-out 200ms;
+}
+
+.btntema:hover{
+    background-color: var(--natsuki-acentuada);
+}
+
+/* Margen superior para que la barra fija no tape el inicio del contenido. */
+.principal{
+    padding-top: 90px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* Estilo de la Seccion (Sobre MI). Utilizamos dos columnas de grid para foto y texto */
+.sobremi{
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 50px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 30px auto 60px;
+    min-height: 75vh;
+}
+
+.fotoautor img{
+    width: 100%;
+    max-height: 520px;
+    /* Para que la foto no se estire ni se deforme */
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid var(--sayori-detalles);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.infoautor{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.subtitulo{
+    font-family: var(--otro-texto);
+    font-size: 26px;
+    color: var(--natsuki-acentuada);
+}
+
+.infoautor h1{
+    font-family: var(--titulares);
+    font-size: 46px;
+    margin: 0;
+    line-height: 1.15;
+    color: var(--pizarron-princi);
+}
+
+.rol{
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--vino-fati);
+}
+
+.descripcion{
+    font-size: 18px;
+    line-height: 1.75;
+    margin: 10px 0;
+    color: var(--pizarron-princi);
+}
+
+.firma{
+    font-family: var(--otro-texto);
+    font-size: 22px;
+    color: var(--sepa-secundario);
+    margin: 5px 0 0;
+}
+
+/* Estilo de la experiencia */
+.experiencia{
+    max-width: 1100px;
+    margin: 40px auto 80px;
+}
+
+.cabeceraseccion{
+    margin-bottom: 30px;
+}
+
+.cabeceraseccion h2{
+    font-family: var(--titulares);
+    font-size: 36px;
+    margin: 5px 0 0;
+    color: var(--pizarron-princi);
+}
+
+.listaexp{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tarjetaexp{
+    background-color: var(--fondo-tarjeta);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 105, 180, 0.25);
+    border-left: 5px solid var(--natsuki-acentuada);
+    border-radius: 14px;
+    padding: 22px 28px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjetaexp:hover{
+    transform: translateX(6px);
+    border-color: var(--natsuki-acentuada);
+}
+
+.fechaexp{
+    display: inline-block;
+    background-color: var(--sayori-detalles);
+    color: #2E2A3A;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.tarjetaexp h3{
+    font-family: var(--titulares);
+    font-size: 22px;
+    margin: 0 0 8px;
+    color: var(--pizarron-princi);
+}
+
+.tarjetaexp p{
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--sepa-secundario);
+}
+
+/* Aqui vien el portafolio. Como eran varias obras pues vamos a meterle 3 columnas */
+.portafolio{
+    max-width: 1100px;
+    margin: 40px auto 90px;
+}
+
+.gridobras{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 25px;
+}
+
+.tarjetaobra{
+    background-color: var(--fondo-tarjeta);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 105, 180, 0.25);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjetaobra:hover{
+    transform: translateY(-6px);
+    border-color: var(--natsuki-acentuada);
+}
+
+.portadaobra{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.cuerpoobra{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+}
+
+.etiquetasobra{
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tipoobra{
+    background-color: var(--sayori-detalles);
+    color: #2E2A3A;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.estadowip{
+    background-color: var(--yuri-atras);
+    color: #2E2A3A;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.cuerpoobra h3{
+    font-family: var(--titulares);
+    font-size: 21px;
+    margin: 0;
+    color: var(--pizarron-princi);
+}
+
+.cuerpoobra p{
+    margin: 0 0 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--sepa-secundario);
+}
+
+/* Para empujar el boton siempre al fondo de la tarjeta pues le hice lo siguiente.*/
+.btnleer{
+    margin-top: auto;
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background-color: var(--natsuki-acentuada);
+    color: #F8F8F8;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background-color 0.2s ease;
+}
+
+.btnleer:hover{
+    background-color: var(--vino-fati);
+}
+
+/* Pie de pagina con redes alineadas usando Flexbox */
+.piedepagina{
+    background-color: var(--fondo-tarjeta);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(255, 105, 180, 0.25);
+    padding: 35px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.textopie{
+    font-family: var(--titulares);
+    font-size: 20px;
+    margin: 0;
+    color: var(--pizarron-princi);
+}
+
+.redes{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.redlink{
+    text-decoration: none;
+    color: var(--pizarron-princi);
+    background-color: var(--sayori-detalles);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.redlink:hover{
+    background-color: var(--natsuki-acentuada);
+    color: #F8F8F8;
+}
+
+.copyright{
+    color: var(--sepa-secundario);
+    font-size: 13px;
+}
+
+/* Boton flotante de contacto anclado al fondo de la pantalla */
+.btncontacto{
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 150;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 30px;
+
+    background-color: var(--natsuki-acentuada);
+    color: #F8F8F8;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    border: 2px solid var(--sayori-detalles);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btncontacto:hover{
+    transform: translateY(-3px);
+    background-color: var(--vino-fati);
+}
+
+/* Modelo 3D libre y grande para llamar la atencion del usuario */
+.lapizlibre{
+    margin-top: 70px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lapizlibre h3{
+    font-family: var(--titulares);
+    font-size: 42px;
+    margin: 0;
+    color: var(--pizarron-princi);
+}
+
+.visor3d{
+    width: 100%;
+    height: 520px;
+    outline: none;
+}
+
+/* Loader a pantalla completa para conexiones lentas o con datos limitados */
+.loader{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--fondo-blanquito);
+    color: var(--pizarron-princi);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 999;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.spinner{
+    font-size: 50px;
+    color: var(--natsuki-acentuada);
+    animation: girar 1s linear infinite;
+}
+
+/* Animacion para que gire el icono del loader */
+@keyframes girar{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+/* Persona normal con monitor normal */
+@media (min-width: 1600px){
+    .sobremi,
+    .experiencia,
+    .portafolio{
+        max-width: 1350px;
+    }
+
+    .infoautor h1{
+        font-size: 54px;
+    }
+
+    .visor3d{
+        height: 600px;
+    }
+}
+
+/* Pantallas medianas y tablets */
+@media (max-width: 900px){
+    .sobremi{
+        grid-template-columns: 1fr;
+        gap: 30px;
+        min-height: auto;
+        text-align: center;
+    }
+
+    .fotoautor img{
+        max-height: 400px;
+    }
+
+    .gridobras{
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .visor3d{
+        height: 420px;
+    }
+}
+
+/* Pantallas de celulares*/
+@media (max-width: 600px){
+    .barritas{
+        padding: 10px 16px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .nombrelogo{
+        font-size: 18px;
+    }
+
+    .menu{
+        gap: 14px;
+    }
+
+    .menu a{
+        font-size: 14px;
+    }
+
+    .principal{
+        padding-top: 110px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .infoautor h1{
+        font-size: 32px;
+    }
+
+    .cabeceraseccion h2{
+        font-size: 28px;
+    }
+
+    .tarjetaexp{
+        padding: 18px;
+    }
+
+    .gridobras{
+        grid-template-columns: 1fr;
+    }
+
+    .lapizlibre h3{
+        font-size: 32px;
+    }
+
+    .visor3d{
+        height: 320px;
+    }
+
+    .btncontacto{
+        bottom: 16px;
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}
